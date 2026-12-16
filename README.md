@@ -54,10 +54,10 @@ I design and operate production-grade systems that combine the deterministic rig
     <tr>
       <td>
         <b><a href="https://lecionaai.com.br" target="_blank">LecionaAI — SaaS de IA</a></b> <small>(<a href="https://github.com/nicolaspn09/assistente-ia-rag-educacao">Repo</a>)</small><br>
-        <code>FastAPI</code> <code>PostgreSQL</code> <code>RAG</code> <code>Docker</code> <code>LLMs</code>
+        <code>FastAPI</code> <code>PostgreSQL</code> <code>pgvector</code> <code>Langfuse</code> <code>Docker</code>
       </td>
       <td>
-        Plataforma SaaS full-stack em produção (<a href="https://lecionaai.com.br" target="_blank">lecionaai.com.br</a>) para o ecossistema educacional. Backend em FastAPI com autenticação JWT, integração com LLMs para elaboração de planos de aula e avaliações alinhadas à BNCC, além de RAG especializado para suporte a necessidades inclusivas.
+        Plataforma SaaS full-stack em produção (<a href="https://lecionaai.com.br" target="_blank">lecionaai.com.br</a>) para o ecossistema educacional. Backend assíncrono em FastAPI com autenticação JWT, fallback multi-modelo de LLMs, observabilidade com <b>Langfuse</b> e RAG em <code>pgvector</code> alinhado à BNCC e adaptação inclusiva (AEE).
       </td>
     </tr>
     <tr>
@@ -71,7 +71,7 @@ I design and operate production-grade systems that combine the deterministic rig
     </tr>
     <tr>
       <td>
-        <b><a href="https://github.com/nicolaspn09/crm_lodetti">CRM Lodetti Previdenciário</a></b><br>
+        <b>CRM Lodetti Previdenciário</b> <small>(Privado · Em Produção)</small><br>
         <code>FastAPI</code> <code>PostgreSQL</code> <code>Docker</code> <code>RBAC</code> <code>Portal Web</code>
       </td>
       <td>
@@ -80,11 +80,11 @@ I design and operate production-grade systems that combine the deterministic rig
     </tr>
     <tr>
       <td>
-        <b><a href="https://github.com/nicolaspn09/crawling-trf">RPA Judicial &amp; Servidor MCP (TRFs)</a></b><br>
-        <code>Airflow</code> <code>MCP Server</code> <code>Python</code> <code>Web Crawling</code> <code>TRF 1-6</code>
+        <b>RPA Judicial &amp; Servidor MCP (TRFs)</b> <small>(Privado · Em Produção)</small><br>
+        <code>Airflow</code> <code>MCP Server</code> <code>BM25</code> <code>Python</code> <code>TRF 1-6</code>
       </td>
       <td>
-        Esteira de automação e web scraping judicial de alta escala orquestrada via Apache Airflow nos Tribunais Regionais Federais (TRF1 a TRF6). Implementação de servidor <b>MCP (Model Context Protocol)</b> customizado para consultas determinísticas de processos e teses judiciais por agentes autônomos de IA.
+        Esteira de automação e web scraping judicial de alta escala orquestrada via Apache Airflow nos Tribunais Regionais Federais (TRF1 a TRF6). Implementação de servidor <b>MCP (Model Context Protocol)</b> customizado e classificação híbrida com <b>BM25</b> para consultas determinísticas de processos e teses judiciais por agentes autônomos de IA.
       </td>
     </tr>
     <tr>
@@ -132,12 +132,17 @@ Trato agentes autônomos como componentes de software distribuído: **eu defino 
 </div>
 
 * **Autonomous SWE Agent (Monday-to-PR Pipeline):** Esteira de desenvolvimento orientada a eventos corporativos: cards e tickets no Monday.com disparam agentes autônomos que analisam o escopo da demanda, implementam as alterações no código-fonte, geram branches dedicadas e abrem o **Pull Request (PR)** automaticamente, mantendo a revisão humana rigorosa (*Human-in-the-Loop*) antes do deploy em produção.
-* **Arquitetura Multi-Ambiente com Hermes Agent:** Operação do **Hermes Agent (Nous Research)** em ecossistema distribuído: bancada local no terminal para engenharia e testes, nó autônomo em VPS Linux para telemetria contínua e sincronização periódica de memória persistente (*Long-Term Memory*) integrada a grafo de conhecimento (Obsidian) e versionamento Git.
-* **Agentes Autônomos com Memória Persistente:** Operação avançada com **Hermes Agent (Nous Research)** e **LangGraph**, aplicando retenção de memória de longo prazo, isolamento de estado e tool-calling determinístico.
+* **Arquitetura Multi-Ambiente com Hermes Agent:** Operação do **Hermes Agent (Nous Research)** em ecossistema distribuído: bancada local no terminal para engenharia e testes, nó autônomo em VPS Linux para telemetria contínua e memória persistente (*Long-Term Memory*) com isolamento de estado e sincronização via Obsidian/Git.
 * **Desenvolvimento Guiado por Especificação (Spec-Driven):** Modelagem rigorosa de dados (Pydantic), contratos de API e definição explícita de casos de borda antes de qualquer execução de LLM.
 * **Protocolos MCP (Model Context Protocol):** Construção e conexão de servidores MCP customizados para isolamento de contexto, controle de memória persistente e acesso seguro a bases e APIs externas.
 * **Orquestração Multiagente Concorrente:** Pipelines com **CrewAI** e **LangGraph**, estruturando agentes especialistas com responsabilidades atômicas para evitar saturação de janela de contexto.
-* **Defensive Guardrails & Evals:** Verificação sintática e semântica de saídas de LLM, com subagentes de revisão atuando em paralelo para eliminar alucinações antes da persistência.
+* **Observabilidade, Guardrails & Evals:** Tracing de chamadas e custos de LLMs via **Langfuse**, validação sintática/semântica com Pydantic e subagentes de revisão atuando em paralelo para evitar regressões e alucinações em produção.
+
+---
+
+## 📐 Decisões de Arquitetura (ADRs)
+
+* **[ADR-001: Busca Léxica (BM25) + Recuperação Híbrida em Documentos Técnicos, Fiscais e Jurídicos](docs/ADR-001-bm25-busca-hibrida.md)** — *Por que combinar BM25 determinístico com busca vetorial (RRF) reduz drasticamente custo de tokens e elimina erros em códigos e regras exatas.*
 
 ---
 
@@ -145,10 +150,10 @@ Trato agentes autônomos como componentes de software distribuído: **eu defino 
 
 | Domínio | Ferramentas & Tecnologias |
 | :--- | :--- |
-| **Inteligência Artificial & Agentes** | <code>Hermes&nbsp;Agent</code> <code>CrewAI</code> <code>LangChain</code> <code>LangGraph</code> <code>Anthropic&nbsp;Claude</code> <code>OpenAI&nbsp;API</code> <code>MCP&nbsp;(Model&nbsp;Context&nbsp;Protocol)</code> <code>RAG&nbsp;Híbrido</code> <code>Ollama</code> <code>Vector&nbsp;DBs</code> |
-| **Backend & Engenharia de Dados** | <code>Python&nbsp;3.11+</code> <code>FastAPI</code> <code>Django</code> <code>PostgreSQL</code> <code>Redis</code> <code>Celery</code> <code>Pandas</code> <code>Pydantic</code> <code>SQLAlchemy</code> |
-| **Automação & RPA de Missão Crítica** | <code>Selenium</code> <code>Playwright</code> <code>undetected-chromedriver</code> <code>PyAutoGUI</code> <code>PyGetWindow</code> <code>BeautifulSoup</code> <code>Certificados&nbsp;A1/A3</code> <code>eCAC/Fiscal</code> |
-| **Infraestrutura, DevOps & Mensageria** | <code>Docker</code> <code>Docker&nbsp;Compose</code> <code>Linux&nbsp;(Ubuntu&nbsp;VPS)</code> <code>Git&nbsp;/&nbsp;GitHub&nbsp;Actions</code> <code>Nginx</code> <code>Evolution&nbsp;API&nbsp;(WhatsApp)</code> |
+| **Inteligência Artificial & Agentes** | <code>Hermes&nbsp;Agent</code> <code>CrewAI</code> <code>LangChain</code> <code>LangGraph</code> <code>Anthropic&nbsp;Claude</code> <code>OpenAI&nbsp;API</code> <code>OpenRouter</code> <code>MCP</code> <code>RAG&nbsp;Híbrido</code> <code>BM25</code> <code>Langfuse</code> <code>pgvector</code> <code>Ollama</code> |
+| **Backend & Engenharia de Dados** | <code>Python&nbsp;3.11+</code> <code>FastAPI</code> <code>Django</code> <code>PostgreSQL</code> <code>BigQuery</code> <code>Redis</code> <code>Celery</code> <code>Pandas</code> <code>Pydantic</code> <code>SQLAlchemy</code> |
+| **Automação & RPA de Missão Crítica** | <code>Selenium</code> <code>Playwright</code> <code>undetected-chromedriver</code> <code>PyAutoGUI</code> <code>BeautifulSoup</code> <code>Certificados&nbsp;A1/A3</code> <code>eCAC/Fiscal</code> |
+| **Infraestrutura, Cloud & DevOps** | <code>GCP&nbsp;(Pub/Sub&nbsp;·&nbsp;Storage)</code> <code>Apache&nbsp;Airflow</code> <code>Docker</code> <code>Linux&nbsp;(Ubuntu&nbsp;VPS)</code> <code>Git&nbsp;/&nbsp;GitHub&nbsp;Actions</code> <code>Nginx</code> <code>Evolution&nbsp;API</code> |
 | **Harness, Tooling & Produtividade** | <code>Hermes&nbsp;Agent</code> <code>Google&nbsp;Antigravity</code> <code>Cursor</code> <code>GitHub&nbsp;Copilot</code> <code>Claude&nbsp;Code</code> <code>Postman</code> |
 
 ---
