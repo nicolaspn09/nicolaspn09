@@ -53,7 +53,7 @@ I design and operate production-grade systems that combine the deterministic rig
   <tbody>
     <tr>
       <td>
-        <b><a href="https://lecionaai.com.br" target="_blank">LecionaAI — SaaS de IA</a></b> <small>(<a href="https://github.com/nicolaspn09/assistente-ia-rag-educacao">Repo</a>)</small><br>
+        <b><a href="https://lecionaai.com.br" target="_blank">LecionaAI — SaaS de IA</a></b> <small>(<a href="https://lecionaai.com.br" target="_blank">Site ao Vivo</a> · Repo Privado)</small><br>
         <code>FastAPI</code> <code>PostgreSQL</code> <code>pgvector</code> <code>Langfuse</code> <code>Docker</code>
       </td>
       <td>
